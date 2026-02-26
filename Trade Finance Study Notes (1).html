@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trade Finance Study Notes</title>
+    <style>
+        :root {
+            --color-bg-primary: #fcfcf9;
+            --color-bg-secondary: #fffffe;
+            --color-text-primary: #13343b;
+            --color-text-secondary: #626c7c;
+            --color-accent: #21808d;
+            --color-accent-hover: #1d7480;
+            --color-border: rgba(94, 82, 64, 0.2);
+            --color-card-bg: #ffffff;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-bg-primary: #1f2121;
+                --color-bg-secondary: #262828;
+                --color-text-primary: #f5f5f5;
+                --color-text-secondary: #a7a9a9;
+                --color-accent: #32b8c6;
+                --color-accent-hover: #2da5b2;
+                --color-border: rgba(119, 124, 124, 0.3);
+                --color-card-bg: #2a2c2c;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--color-text-primary);
+            background: var(--color-bg-primary);
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: var(--color-bg-secondary);
+            border-right: 1px solid var(--color-border);
+            padding: 2rem 1.5rem;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar h1 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--color-accent);
+        }
+
+        .nav-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .nav-section h3 {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--color-text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 0.5rem 0.75rem;
+            color: var(--color-text-primary);
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .nav-link:hover {
+            background: rgba(33, 128, 141, 0.1);
+            color: var(--color-accent);
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 3rem 4rem;
+            max-width: 1200px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin: 3rem 0 1.5rem 0;
+            color: var(--color-accent);
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--color-border);
+        }
+
+        h2:first-child {
+            margin-top: 0;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem 0;
+            color: var(--color-text-primary);
+        }
+
+        h4 {
+            font-size: 1.25rem;
+            margin: 1.5rem 0 0.75rem 0;
+            color: var(--color-text-primary);
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--color-text-primary);
+        }
+
+        ul, ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            color: var(--color-text-primary);
+        }
+
+        strong {
+            color: var(--color-accent);
+            font-weight: 600;
+        }
+
+        .card {
+            background: var(--color-card-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: var(--color-card-bg);
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border: 1px solid var(--color-border);
+        }
+
+        th {
+            background: var(--color-accent);
+            color: white;
+            font-weight: 600;
+        }
+
+        .highlight {
+            background: rgba(33, 128, 141, 0.1);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .warning {
+            background: rgba(230, 129, 97, 0.1);
+            border-left: 4px solid #e68161;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+
+        code {
+            background: rgba(33, 128, 141, 0.1);
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        /* Print Styles for Open Book Exam */
+        @media print {
+            body {
+                background: white;
+                color: black;
+                font-size: 11pt;
+                line-height: 1.4;
+            }
+
+            .container {
+                display: block;
+            }
+
+            .sidebar {
+                display: none; /* Hide navigation in print */
+            }
+
+            .main-content {
+                max-width: 100%;
+                padding: 0;
+                margin: 0;
+            }
+
+            h2 {
+                page-break-before: always;
+                color: black;
+                border-bottom: 2px solid black;
+                font-size: 16pt;
+                margin-top: 0;
+            }
+
+            h2:first-child {
+                page-break-before: avoid;
+            }
+
+            h3 {
+                page-break-after: avoid;
+                font-size: 14pt;
+                margin-top: 12pt;
+            }
+
+            h4 {
+                page-break-after: avoid;
+                font-size: 12pt;
+            }
+
+            .card, table, .warning {
+                page-break-inside: avoid;
+            }
+
+            table {
+                border: 1px solid black;
+                font-size: 10pt;
+            }
+
+            th {
+                background: #e0e0e0 !important;
+                color: black !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            th, td {
+                border: 1px solid black;
+                padding: 6pt;
+            }
+
+            .card {
+                border: 1px solid black;
+                background: #f5f5f5;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .warning {
+                border-left: 4px solid black;
+                background: #f0f0f0;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .highlight {
+                background: #e8e8e8;
+                font-weight: bold;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            /* Print button */
+            .print-button {
+                display: none;
+            }
+        }
+
+        /* Print Button Styles */
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--color-accent);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.2s;
+            z-index: 1000;
+        }
+
+        .print-button:hover {
+            background: var(--color-accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .print-button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Ensure button is clickable on all browsers */
+        .print-button {
+            -webkit-appearance: button;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button" id="printBtn">🖨️ Print for Exam</button>
+    <div class="container">
+        <nav class="sidebar">
+            <h1>Trade Finance</h1>
+            <div class="nav-section">
+                <h3>Quick Nav</h3>
+                <a href="#trade-finance" class="nav-link">1. Trade Finance</a>
+                <a href="#documents" class="nav-link">2. Documents</a>
+                <a href="#payment-methods" class="nav-link">3. Payment Methods</a>
+                <a href="#collections" class="nav-link">4. Documentary Collections</a>
+                <a href="#credits" class="nav-link">5. Documentary Credits</a>
+                <a href="#incoterms" class="nav-link">6. Incoterms 2020</a>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <h2 id="trade-finance">1. TRADE FINANCE FOUNDATIONS</h2>
+
+            <h3>1.1 Cash-to-Cash Cycle</h3>
+            <p><strong>Trade = exchange of goods for payment</strong> but firms operate a cash conversion cycle</p>
+            <ul>
+                <li><strong>Flow</strong>: cash → raw materials/supplies → work-in-process → finished goods → receivables → back to cash</li>
+                <li><strong>Gap problem</strong>: exporter pays suppliers before receiving payment from buyer; buyer may need credit to pay exporter</li>
+                <li><strong>Trade finance purpose</strong>: transaction-based techniques to fund these gaps at specific points in goods movement</li>
+            </ul>
+
+            <h3>1.2 Structural Network</h3>
+            <ul>
+                <li>Sellers also buy (from suppliers); buyers also sell (to their customers)</li>
+                <li>Each party operates in specific national/industrial/competitive environment</li>
+                <li><strong>Cash-to-cash cycle rarely balanced</strong> → gaps = difference between credit terms company receives from suppliers vs credit terms it extends to buyers</li>
+            </ul>
+
+            <h3>1.3 Financing Points</h3>
+            <p>Buyers and sellers may need financing at any point:</p>
+            <ul>
+                <li><strong>Pre-shipment</strong>: seller needs funds to purchase/prepare goods before shipping</li>
+                <li><strong>In-transit</strong>: seller needs financing for period between shipping and receiving payment</li>
+                <li><strong>Post-delivery</strong>: buyer needs financing to meet payment obligations to seller</li>
+            </ul>
+
+            <h3>1.4 International Trade Risks</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Risk Type</th>
+                        <th>Definition</th>
+                        <th>Impact on Exporter</th>
+                        <th>Impact on Importer</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Performance</strong></td>
+                        <td>Seller fails to deliver as specified</td>
+                        <td>Reputation damage, financial loss</td>
+                        <td>Can't fulfill own contracts</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Transaction</strong></td>
+                        <td>Goods fail to arrive/clear customs</td>
+                        <td>Financial loss for goods value</td>
+                        <td>Same</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Payment</strong></td>
+                        <td>Seller fails to receive payment</td>
+                        <td>Multiple sub-risks</td>
+                        <td>Reputation damage</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Political/Sovereign</strong></td>
+                        <td>Government action, war, strikes</td>
+                        <td>Payment delayed or lost</td>
+                        <td>Same</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Transfer/FX Control</strong></td>
+                        <td>Required FX not available due to controls</td>
+                        <td>Can't receive payment in agreed currency</td>
+                        <td>Can't remit payment</td>
+                    </tr>
+                    <tr>
+                        <td><strong>FX Rate Fluctuation</strong></td>
+                        <td>Exchange rate moves unfavorably</td>
+                        <td>Loss if receiving in weakening currency</td>
+                        <td>Loss if paying in strengthening currency</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="warning">
+                <strong>MCQ Trap:</strong> "Political risk" (broad: war, strikes, sovereign actions) vs "Transfer/FX control risk" (narrow: inability to obtain/remit currency due to controls)
+            </div>
+
+            <h2 id="documents">2. DOCUMENTS AS CONTROL MECHANISMS</h2>
+
+            <h3>2.1 Why Documents Matter</h3>
+            <ul>
+                <li><strong>Documents = principal means to reduce/eliminate risks</strong> in international trade</li>
+                <li>Geographic distance + different languages/cultures/legal systems make documents critical</li>
+                <li><span class="highlight">Banks deal with documents, not goods</span> (UCP 600 Art 5, URC 522 Art 9)</li>
+            </ul>
+
+            <h3>2.2 ICC Four Major Document Categories</h3>
+
+            <h4>1. Commercial Documents</h4>
+            <ul>
+                <li><strong>Invoice</strong>: seller's description of goods shipped; buyer's assurance goods shipped = goods ordered</li>
+                <li><strong>Packing list</strong>: details of packing; useful for goods with different sizes/colors</li>
+                <li><strong>Weight/quality certificate</strong>: exporter's declaration of weight/quality; must match B/L and other docs</li>
+            </ul>
+
+            <h4>2. Transport Documents</h4>
+            
+            <div class="card">
+                <h4>Bill of Lading (B/L)</h4>
+                <p><strong>Three functions:</strong></p>
+                <ol>
+                    <li>Evidence of contract of carriage</li>
+                    <li>Receipt for goods (may note condition: "one case broken", "shipper's load and count")</li>
+                    <li><span class="highlight">Document of title</span> → party presenting signed original B/L can claim goods</li>
+                </ol>
+                
+                <p><strong>Types of B/L:</strong></p>
+                <ul>
+                    <li><strong>Liner B/L</strong>: scheduled voyages, reserved berth</li>
+                    <li><strong>Multimodal/combined transport B/L</strong>: covers journey by 2+ modes (land + sea)</li>
+                    <li><strong>Charterparty B/L</strong>: for chartered vessels (bulk cargo: oil, ore, coal, grain)</li>
+                    <li><strong>Short form B/L</strong>: doesn't contain carrier's full terms/conditions</li>
+                    <li><strong>Freight forwarder's/house B/L</strong>: issued by forwarder, not shipowner</li>
+                </ul>
+            </div>
+
+            <ul>
+                <li><strong>Air Waybill</strong>: contract + receipt but <span class="highlight">NOT document of title</span> → airline releases goods to consignee without original waybill</li>
+                <li><strong>Sea Waybill</strong>: like air waybill for sea; not negotiable, <span class="highlight">NOT document of title</span> → consignee gets goods upon proof of identity</li>
+                <li><strong>Freight Forwarder's Cargo Receipt</strong>: issued by forwarder certifying possession with irrevocable instructions to deliver to consignee</li>
+            </ul>
+
+            <div class="warning">
+                <strong>MCQ Trap:</strong> B/L vs waybills → only B/L is document of title; waybills are not negotiable, goods released to named consignee without presenting original
+            </div>
+
+            <h4>3. Insurance Documents</h4>
+            <p>Insurance certificate represents goods duly insured → mitigates risk if lost in transit</p>
+
+            <h4>4. Official/Other Documents</h4>
+            <ul>
+                <li>Import/export licenses, certificates of origin (required by governments to regulate/control cross-border goods)</li>
+                <li>Inspection certificates, certificates of weight/quality/analysis (named by buyer)</li>
+            </ul>
+
+            <h2 id="payment-methods">3. METHODS OF PAYMENT (RISK LADDER)</h2>
+
+            <h3>3.1 Four Classical Payment Methods</h3>
+            <p>From <strong>safest for exporter</strong> (lowest risk) to <strong>riskiest</strong>:</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Method</th>
+                        <th>Exporter Risk</th>
+                        <th>Importer Risk</th>
+                        <th>When Used</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td><strong>Cash in Advance</strong></td>
+                        <td>Lowest</td>
+                        <td>Highest</td>
+                        <td>New/unknown buyer, high country risk, exclusive goods</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td><strong>Documentary Credit (LC)</strong></td>
+                        <td>Low (if compliant docs)</td>
+                        <td>Moderate</td>
+                        <td>New relationships, higher-risk markets, larger values</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td><strong>Documentary Collection</strong></td>
+                        <td>Moderate</td>
+                        <td>Moderate-low</td>
+                        <td>Ongoing relationships, moderate country risk</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td><strong>Open Account</strong></td>
+                        <td>Highest</td>
+                        <td>Lowest</td>
+                        <td>Strong relationships, competitive markets, big buyers</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="warning">
+                <strong>MCQ Trap:</strong> Many think LC is always safest for both parties → No, it's second safest for exporter (after advance payment) and middle-ground for importer
+            </div>
+
+            <h3>3.2 Cash in Advance / Prepayment</h3>
+            <p><strong>Process:</strong></p>
+            <ol>
+                <li>Importer pays exporter before exporter makes delivery</li>
+                <li>Exporter delivers goods upon receipt of payment</li>
+            </ol>
+            
+            <p><strong>Exporter Position:</strong></p>
+            <ul>
+                <li><span class="highlight">Greatest protection</span> → payment received before shipment</li>
+                <li>Most useful when selling exclusive goods or exposed to buyer's country risk</li>
+            </ul>
+
+            <p><strong>Importer Position:</strong></p>
+            <ul>
+                <li>Bears risk that goods late, wrong, or not shipped at all</li>
+                <li>Weakest method for importer</li>
+            </ul>
+
+            <h3>3.3 Open Account</h3>
+            <p><strong>Process:</strong></p>
+            <ol>
+                <li>Exporter ships goods before being paid</li>
+                <li>Importer makes payment upon receipt of goods (by TT)</li>
+            </ol>
+
+            <p><strong>Exporter Position:</strong></p>
+            <ul>
+                <li><span class="highlight">Highest risk</span>: little evidence of importer's obligation to pay</li>
+                <li>Accepts it because of competition and need to enlarge export volumes</li>
+            </ul>
+
+            <p><strong>Importer Position:</strong></p>
+            <ul>
+                <li>Very favorable → receives goods before paying</li>
+                <li>Strongest method for importer</li>
+            </ul>
+
+            <h2 id="collections">4. DOCUMENTARY COLLECTION (URC 522)</h2>
+
+            <h3>4.1 Basic Concept</h3>
+            <ul>
+                <li><strong>Definition</strong>: Exporter uses banks as <span class="highlight">agents</span> (not guarantors) to present documents and collect payment</li>
+                <li><strong>Key Principle</strong>: Banks act as <span class="highlight">collecting agents only</span>; they do NOT undertake to pay if importer refuses</li>
+                <li><strong>Governed by</strong>: URC 522 (Uniform Rules for Collections), ICC publication, current version 1995</li>
+            </ul>
+
+            <h3>4.2 Bill of Exchange (Draft)</h3>
+            <p><strong>Definition:</strong> Unconditional order in writing by drawer (exporter) to drawee (importer) to pay a certain sum</p>
+            
+            <p><strong>Two Types:</strong></p>
+            <ul>
+                <li><strong>Sight bill</strong>: payable <span class="highlight">immediately</span> when presented ("at sight")</li>
+                <li><strong>Term/usance/tenor bill</strong>: payable at <span class="highlight">future date</span> (e.g. 30 days sight, 60 days sight)</li>
+            </ul>
+
+            <div class="warning">
+                <strong>MCQ Trap:</strong> "Days sight" vs "days after date" → sight = from presentation date; after date = from issue date of bill
+            </div>
+
+            <h3>4.3 Types of Collections</h3>
+
+            <h4>Clean Collection</h4>
+            <ul>
+                <li>Collection of <strong>financial documents ONLY</strong> (draft, promissory note, cheque)</li>
+                <li><strong>NOT accompanied by</strong> commercial/shipping documents</li>
+                <li>Commercial/shipping docs sent <strong>directly to buyer</strong> (not through banks)</li>
+                <li>Exporter has <span class="highlight">less control</span> over goods → riskier</li>
+            </ul>
+
+            <h4>Documentary Collection</h4>
+            <ul>
+                <li>Collection of financial documents <strong>accompanied by</strong> commercial/shipping documents (B/L, invoice, etc.)</li>
+                <li>Bank handles both financial + commercial docs</li>
+                <li>Exporter has <span class="highlight">more control</span> via B/L</li>
+            </ul>
+
+            <h3>4.4 Documentary Collection Sub-Types</h3>
+
+            <div class="card">
+                <h4>A. Documents Against Payment (D/P)</h4>
+                <p><strong>Process:</strong></p>
+                <ol>
+                    <li>Exporter ships goods to importer</li>
+                    <li>Exporter forwards documents (draft + shipping docs) to remitting bank</li>
+                    <li>Remitting bank forwards to presenting bank</li>
+                    <li>Presenting bank presents documents for <strong>payment</strong></li>
+                    <li>Importer <strong>pays</strong> to obtain documents and claim goods</li>
+                    <li>Presenting bank sends payment to remitting bank immediately</li>
+                    <li>Remitting bank pays exporter</li>
+                </ol>
+                <p><span class="highlight">Better protection for exporter</span> than D/A → importer pays before obtaining title</p>
+            </div>
+
+            <div class="card">
+                <h4>B. Documents Against Acceptance (D/A)</h4>
+                <p><strong>Process:</strong></p>
+                <ol>
+                    <li>Exporter ships goods</li>
+                    <li>Exporter forwards documents to remitting bank</li>
+                    <li>Remitting bank forwards to presenting bank</li>
+                    <li>Presenting bank presents documents for <strong>acceptance</strong></li>
+                    <li>Importer <strong>accepts draft</strong> and obtains documents; pays upon maturity</li>
+                    <li>Presenting bank holds draft until maturity, then remits payment</li>
+                    <li>Remitting bank pays exporter at maturity</li>
+                </ol>
+                <p><strong>Gives credit to importer</strong> → increases exporter's exposure to buyer's credit and country risk</p>
+            </div>
+
+            <div class="warning">
+                <strong>MCQ Trap:</strong> D/A ≠ "pay on arrival of goods"; it's "obtain documents now by accepting draft, pay at maturity" → arrival date and maturity date can differ
+            </div>
+
+            <h3>4.5 Parties to Collection (URC 522 Art 3)</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Party</th>
+                        <th>Alternative Names</th>
+                        <th>Role</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Principal</strong></td>
+                        <td>Drawer / Seller / Exporter / Remitter</td>
+                        <td>Customer who entrusts collection operation to bank; issues bill of exchange</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Remitting Bank</strong></td>
+                        <td>Principal's Bank / Exporter's Bank</td>
+                        <td>Bank to which principal entrusted collection; sends collection according to instructions</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Collecting Bank</strong></td>
+                        <td>-</td>
+                        <td>Any bank, other than remitting bank, involved in processing collection</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Presenting Bank</strong></td>
+                        <td>Buyer's Bank</td>
+                        <td>Bank actually making presentation to buyer (drawee)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Drawee</strong></td>
+                        <td>Buyer / Importer</td>
+                        <td>Party to whom presentation is made; must pay or accept bill</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Case-in-Need</strong></td>
+                        <td>-</td>
+                        <td>Party in importer's country named by exporter to assist in payment</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="warning">
+                <strong>MCQ Trap:</strong> "Collecting bank" (broad term = any bank in chain) vs "Presenting bank" (specific = bank making actual presentation to drawee)
+            </div>
+
+            <h3>4.6 Collection Process (Step-by-Step)</h3>
+            <ol>
+                <li><strong>Step 1</strong>: Exporter ships goods to importer; obtains negotiable B/L</li>
+                <li><strong>Step 2</strong>: Exporter prepares and presents document package to remitting bank (collection order, B/L, other documents)</li>
+                <li><strong>Step 3</strong>: Remitting bank sends documents to presenting bank with instructions</li>
+                <li><strong>Step 4</strong>: Presenting bank reviews documents and notifies importer of conditions</li>
+                <li><strong>Step 5</strong>: Importer pays (D/P) or accepts draft (D/A) to receive documents</li>
+                <li><strong>Step 6</strong>: Presenting bank sends payment to remitting bank (D/P: immediately; D/A: upon maturity)</li>
+                <li><strong>Step 7</strong>: Remitting bank credits exporter</li>
+            </ol>
+
+            <h3>4.7 Banks' Risks and Responsibilities Under URC 522</h3>
+
+            <p><strong>What Banks MUST Do:</strong></p>
+            <ul>
+                <li>Act <strong>only</strong> on instructions in collection order</li>
+                <li>Act in good faith with reasonable care</li>
+                <li>Verify documents submitted <strong>appear</strong> to be as listed</li>
+            </ul>
+
+            <p><strong>What Banks Are NOT Liable For:</strong></p>
+            <ul>
+                <li>Acts of third parties (freight forwarders, customs, insurance companies, <strong>other banks</strong>)</li>
+                <li>Delays/consequences from Acts of God, riots, wars, strikes</li>
+                <li>Loss arising from delays/loss in transit of messages, letters, documents</li>
+            </ul>
+
+            <div class="warning">
+                <strong>MCQ Trap:</strong> Collections ≠ "cheaper LC with same bank guarantee" → banks under URC 522 have <strong>no payment undertaking</strong>, only document handling duties
+            </div>
+
+            <h2 id="credits">5. DOCUMENTARY CREDITS (LETTERS OF CREDIT)</h2>
+
+            <h3>5.1 Definition</h3>
+            <p>A <strong>written undertaking</strong> given by a bank (issuing bank) to a seller (beneficiary) at the request of buyer (applicant) to pay a stated sum of money against submission of stipulated shipping documents in compliance with LC terms and conditions</p>
+
+            <h3>5.2 Parties to a Documentary Credit</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Party</th>
+                        <th>Role</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Applicant</strong></td>
+                        <td>Buyer/Importer who requests LC from bank</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Issuing Bank</strong></td>
+                        <td>Bank that issues LC; undertakes to pay beneficiary against compliant documents</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Beneficiary</strong></td>
+                        <td>Seller/Exporter in whose favor LC is issued</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Advising Bank</strong></td>
+                        <td>Bank that advises LC to beneficiary; authenticates LC but no payment obligation</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Confirming Bank</strong></td>
+                        <td>Bank that adds its own undertaking to pay, in addition to issuing bank</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Nominated Bank</strong></td>
+                        <td>Bank authorized to honor or negotiate; may be issuing bank, advising bank, or any bank</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Reimbursing Bank</strong></td>
+                        <td>Third-party bank authorized to reimburse nominated/claiming bank</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>5.3 LC Process (Step-by-Step)</h3>
+            <ol>
+                <li>Importer and exporter make a contract</li>
+                <li>Importer applies for LC from issuing bank</li>
+                <li>Issuing bank opens LC channeled through advising bank</li>
+                <li>Advising bank informs beneficiary of LC receipt</li>
+                <li>Exporter ships goods as stipulated in LC</li>
+                <li>Exporter prepares documents and presents to negotiating bank</li>
+                <li>Negotiating bank examines documents and may provide finance</li>
+                <li>Documents sent to issuing bank/confirming bank for payment</li>
+                <li>Issuing bank honors undertaking if documents comply with LC</li>
+                <li>Issuing bank releases documents to importer against payment/trust receipt</li>
+                <li>Importer takes delivery of goods upon presentation of documents</li>
+            </ol>
+
+            <h3>5.4 Types of Documentary Credits</h3>
+
+            <div class="card">
+                <h4>1. Sight Payment Credit</h4>
+                <p>LC calling for <strong>immediate payment</strong>. Seller presents documents for payment which is made immediately.</p>
+            </div>
+
+            <div class="card">
+                <h4>2. Deferred Payment Credit</h4>
+                <p>LC calling for <strong>payment upon maturity</strong>. No drafts required. Issuing bank guarantees payment at maturity date.</p>
+            </div>
+
+            <div class="card">
+                <h4>3. Acceptance Credit</h4>
+                <p>LC calling for <strong>acceptance of draft</strong> drawn by beneficiary on bank. When accepted, becomes banker's acceptance. Beneficiary may discount or hold until maturity.</p>
+            </div>
+
+            <div class="card">
+                <h4>4. Negotiation Credit</h4>
+                <p>LC in which issuing bank nominates specific bank (restricted) or makes credit freely negotiable by any bank. Negotiating bank pays exporter and seeks reimbursement from issuing bank.</p>
+            </div>
+
+            <h3>5.5 Key UCP 600 Principles</h3>
+
+            <div class="card">
+                <h4>Article 4: Credits vs Contracts</h4>
+                <p><span class="highlight">LC is separate from underlying sales contract</span>. Banks not concerned with sales contract. Issuing bank's undertaking not subject to claims/defenses from buyer-seller relationship.</p>
+            </div>
+
+            <div class="card">
+                <h4>Article 5: Documents vs Goods</h4>
+                <p><span class="highlight">Banks deal with documents, not goods/services</span>. Banks check documents only, not actual cargo.</p>
+            </div>
+
+            <div class="card">
+                <h4>Article 7: Issuing Bank Undertaking</h4>
+                <p>Issuing bank <strong>must honor</strong> if stipulated documents constitute complying presentation. Issuing bank irrevocably bound as of time it issues credit.</p>
+            </div>
+
+            <div class="card">
+                <h4>Article 8: Confirming Bank Undertaking</h4>
+                <p>Confirming bank provides <strong>definite undertaking in addition to issuing bank</strong>. Must honor/negotiate complying presentation. Bound as of time it adds confirmation.</p>
+            </div>
+
+            <div class="card">
+                <h4>Article 14: Standard for Examination of Documents</h4>
+                <ul>
+                    <li>Banks examine presentation to determine if documents <strong>appear on their face</strong> to constitute complying presentation</li>
+                    <li>Maximum <strong>5 banking days</strong> following day of presentation to determine compliance</li>
+                    <li>Data in documents need not be identical but <strong>must not conflict</strong></li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>Article 16: Discrepant Documents</h4>
+                <p>When bank determines presentation does not comply, it may refuse to honor/negotiate. Must give single notice stating:</p>
+                <ul>
+                    <li>Bank is refusing to honor/negotiate</li>
+                    <li>Each discrepancy</li>
+                    <li>Disposition of documents (holding, returning, etc.)</li>
+                </ul>
+            </div>
+
+            <h3>5.6 Common LC Discrepancies</h3>
+            <ul>
+                <li>Late shipment</li>
+                <li>Late presentation</li>
+                <li>LC expired</li>
+                <li>Invoice not signed by beneficiary</li>
+                <li>Invoice not made out in name of applicant</li>
+                <li>Description of goods differs from LC</li>
+                <li>Draft amount differs from invoice value</li>
+                <li>Port of loading/discharge differs from LC</li>
+                <li>Full set of B/L not presented</li>
+                <li>Omission of "Shipped on board" statement</li>
+                <li>Goods under-insured</li>
+                <li>Insurance not covering required risks</li>
+            </ul>
+
+            <h2 id="incoterms">6. INCOTERMS 2020</h2>
+
+            <h3>6.1 What Are Incoterms?</h3>
+            <ul>
+                <li><strong>International Commercial Terms</strong> instituted by International Chamber of Commerce (ICC)</li>
+                <li>Current edition in force since 2020</li>
+                <li>Body of <strong>"rules"</strong> (not law) - guidelines incorporated into sales contracts</li>
+            </ul>
+
+            <h3>6.2 What Incoterms Cover</h3>
+            <ul>
+                <li>Responsibilities of parties (primarily Buyer and Seller)</li>
+                <li>Responsibility for arranging and paying costs of transportation</li>
+                <li><strong>Point at which risk of goods passes</strong> from one party to another</li>
+                <li>Party responsible for marine cargo insurance</li>
+                <li>Party responsible for customs clearances and duties</li>
+            </ul>
+
+            <h3>6.3 What Incoterms Do NOT Cover</h3>
+            <ul>
+                <li>Terms and conditions of sales contracts</li>
+                <li>Timing and method of payment</li>
+                <li><strong>Passing of title of goods</strong></li>
+                <li>Description/identity or price of goods</li>
+                <li>Documentary requirements</li>
+                <li>Dispute resolution</li>
+            </ul>
+
+            <h3>6.4 Why Incoterms Matter</h3>
+            <ul>
+                <li>Standard and uniformly recognized guidelines - avoids ambiguity</li>
+                <li>Facilitates common understanding between parties</li>
+                <li>Simplifies movement of goods, insurance, and banking</li>
+                <li>Avoids legal disputes in cross-border trades</li>
+                <li>Facilitates financing by banks, particularly in LC transactions</li>
+            </ul>
+
+            <h3>6.5 Incoterms 2020 - 11 Rules</h3>
+
+            <div class="card">
+                <h4>Rules for Any Mode of Transport (7 rules)</h4>
+                <ul>
+                    <li><strong>EXW</strong> - Ex Works</li>
+                    <li><strong>FCA</strong> - Free Carrier</li>
+                    <li><strong>CPT</strong> - Carriage Paid To</li>
+                    <li><strong>CIP</strong> - Carriage and Insurance Paid To</li>
+                    <li><strong>DAP</strong> - Delivered at Place</li>
+                    <li><strong>DPU</strong> - Delivered at Place Unloaded</li>
+                    <li><strong>DDP</strong> - Delivered Duty Paid</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>Rules for Sea and Inland Waterway Transport (4 rules)</h4>
+                <ul>
+                    <li><strong>FAS</strong> - Free Alongside Ship</li>
+                    <li><strong>FOB</strong> - Free on Board</li>
+                    <li><strong>CFR</strong> - Cost and Freight</li>
+                    <li><strong>CIF</strong> - Cost, Insurance and Freight</li>
+                </ul>
+            </div>
+
+            <h3>6.6 Key Incoterms Explained</h3>
+
+            <div class="card">
+                <h4>EXW (Ex Works) - Minimum Seller Obligation</h4>
+                <p><strong>Risk Transfer:</strong> At seller's premises when goods placed at buyer's disposal</p>
+                <p><strong>Seller Obligations:</strong></p>
+                <ul>
+                    <li>Make goods available at named place (factory, warehouse)</li>
+                    <li>Provide commercial invoice</li>
+                </ul>
+                <p><strong>Buyer Obligations:</strong></p>
+                <ul>
+                    <li>Arrange all transportation</li>
+                    <li>Bear all costs and risks from seller's premises</li>
+                    <li>Handle export clearance</li>
+                    <li>Arrange insurance</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>FOB (Free on Board) - Sea Transport Only</h4>
+                <p><strong>Risk Transfer:</strong> When goods pass ship's rail at port of shipment</p>
+                <p><strong>Seller Obligations:</strong></p>
+                <ul>
+                    <li>Deliver goods on board vessel at named port of shipment</li>
+                    <li>Handle export clearance</li>
+                    <li>Pay costs until goods on board</li>
+                </ul>
+                <p><strong>Buyer Obligations:</strong></p>
+                <ul>
+                    <li>Arrange and pay for main carriage</li>
+                    <li>Bear all risks from when goods on board vessel</li>
+                    <li>Arrange insurance</li>
+                    <li>Handle import clearance</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>CIF (Cost, Insurance, Freight) - Sea Transport Only</h4>
+                <p><strong>Risk Transfer:</strong> When goods pass ship's rail at port of shipment</p>
+                <p><strong>Seller Obligations:</strong></p>
+                <ul>
+                    <li>Deliver goods on board vessel</li>
+                    <li>Handle export clearance</li>
+                    <li>Pay freight to destination port</li>
+                    <li><span class="highlight">Arrange and pay for minimum insurance coverage (110% of contract value)</span></li>
+                </ul>
+                <p><strong>Buyer Obligations:</strong></p>
+                <ul>
+                    <li>Bear risk from goods on board vessel</li>
+                    <li>Pay costs from destination port</li>
+                    <li>Handle import clearance</li>
+                </ul>
+                <p><strong>Note:</strong> Despite seller paying for insurance and freight, <span class="highlight">risk transfers when goods on board at origin</span></p>
+            </div>
+
+            <div class="card">
+                <h4>DAP (Delivered at Place)</h4>
+                <p><strong>Risk Transfer:</strong> When goods placed at buyer's disposal at named place of destination</p>
+                <p><strong>Seller Obligations:</strong></p>
+                <ul>
+                    <li>Deliver goods to named place</li>
+                    <li>Bear all costs and risks to that point</li>
+                    <li>Handle export clearance</li>
+                    <li>Arrange carriage</li>
+                </ul>
+                <p><strong>Buyer Obligations:</strong></p>
+                <ul>
+                    <li>Unload goods</li>
+                    <li>Handle import clearance and duties</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>DDP (Delivered Duty Paid) - Maximum Seller Obligation</h4>
+                <p><strong>Risk Transfer:</strong> When goods placed at buyer's disposal at named place, cleared for import</p>
+                <p><strong>Seller Obligations:</strong></p>
+                <ul>
+                    <li>Deliver goods to named place in buyer's country</li>
+                    <li>Bear all costs and risks to destination</li>
+                    <li>Handle export AND import clearance</li>
+                    <li>Pay all duties and taxes</li>
+                    <li>Arrange carriage</li>
+                </ul>
+                <p><strong>Buyer Obligations:</strong></p>
+                <ul>
+                    <li>Unload goods</li>
+                    <li>Accept delivery</li>
+                </ul>
+            </div>
+
+            <h3>6.7 Critical Distinctions</h3>
+
+            <div class="warning">
+                <strong>Important:</strong> Incoterms determine <span class="highlight">risk transfer and cost responsibility</span>, NOT:
+                <ul>
+                    <li>Transfer of title/ownership (separate legal matter)</li>
+                    <li>Payment terms (covered in sales contract)</li>
+                    <li>When property passes to buyer</li>
+                </ul>
+            </div>
+
+            <h3>6.8 Incoterms and Payment Methods</h3>
+            <p><strong>Incoterms (trade terms)</strong> and <strong>payment methods</strong> are <strong>independent dimensions</strong> of sales contract:</p>
+            <ul>
+                <li><strong>Incoterm</strong>: Allocates risk of loss/damage to goods + logistics costs</li>
+                <li><strong>Payment method</strong> (LC, collection, etc.): Allocates non-payment risk</li>
+            </ul>
+
+            <p class="highlight">Example: A transaction can be "FOB Singapore, payment by LC" - FOB determines risk transfer point; LC determines payment security</p>
+
+        </main>
+    </div>
+    
+    <script>
+        // Print button functionality - Mac compatible
+        document.addEventListener('DOMContentLoaded', function() {
+            const printBtn = document.getElementById('printBtn');
+            if (printBtn) {
+                printBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Add small delay for Mac Safari compatibility
+                    setTimeout(function() {
+                        window.print();
+                    }, 100);
+                });
+            }
+        });
+        
+        // Keyboard shortcut: Cmd+P (Mac) or Ctrl+P (Windows)
+        document.addEventListener('keydown', function(e) {
+            if ((e.metaKey || e.ctrlKey) && e.key === 'p') {
+                e.preventDefault();
+                window.print();
+            }
+        });
+    </script>
+</body>
+</html>
